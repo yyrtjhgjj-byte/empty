@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人生リセットの1日</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+/* VOICE everyday: a private notebook for one honest day, calm but with a game's pull
+   IDEA a field journal that turns into a game board: questions in, a force field out
+   PICTURE concentric rings (anti-vision wall to today's quests) that light up as each is answered
+   COLOUR deep growth green ground, lime-cream ink, coral for the life you refuse; white pages below
+   TYPE Zen Kaku Gothic New 900 for titles + Noto Sans JP text
+   LAYOUT laptop: title across top, rings left 55%, phase progress + save state right; phone: title, rings, progress, then one calm column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1713);--ink:light-dark(#12201b,#e6efe9);--mute:light-dark(#5b6b64,#93a69d);--line:light-dark(#dde5e1,#22362e);--card:light-dark(#f4f8f5,#11211b);--green:#0f3d2f;--lime:#e6f6c3;--coral:#ff6a4d;--acc:light-dark(#0f6b4c,#9ee6b8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP","Hiragino Sans",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;letter-spacing:-.02em;line-height:1.15;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:var(--green);color:var(--lime)}
+.hero h1{font-size:clamp(32px,5vw,50px);font-weight:900}
+.hero .lede{max-width:46em;margin:10px 0 0;color:#cfe5c9}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:28px;align-items:stretch}
+.fig{position:relative;min-height:380px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{paint-order:stroke;stroke:var(--green);stroke-width:4px;font-family:"Noto Sans JP",sans-serif}
+.side{display:flex;flex-direction:column;gap:14px;justify-content:center}
+.big{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:clamp(44px,7vw,72px);line-height:1;color:#fff}
+.big small{font-size:20px;color:#cfe5c9;font-weight:700;margin-left:6px}
+.ph{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.ph .bar{height:10px;border-radius:5px;background:rgba(230,246,195,.18);overflow:hidden}
+.ph .bar i{display:block;height:100%;background:var(--lime);transition:width .4s}
+.ph b{white-space:nowrap;font-weight:500}
+.status{font-size:14px;color:#cfe5c9;border-top:1px solid rgba(230,246,195,.25);padding-top:12px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+button.solid{background:var(--lime);color:var(--green);border-color:var(--lime);font-weight:700}
+nav.scroll{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,16px)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:500;font-size:15px}
+nav.scroll a:hover{background:var(--card)}
+@media(max-width:900px){nav.scroll{position:static}}
+section h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:6px}
+.when{color:var(--acc);font-weight:700;font-size:15px}
+.intro{color:var(--mute);max-width:44em;margin:8px 0 22px}
+.grp{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:20px;margin:34px 0 4px}
+.grp+p{color:var(--mute);margin:0 0 14px;font-size:15px}
+.q{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:4px 12px;padding:16px 0;border-top:1px solid var(--line);max-width:860px}
+.q .n{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:22px;color:var(--acc);line-height:1.3}
+.q.done .n{color:var(--coral)}
+.q label{font-weight:500;display:block}
+.q .hint{color:var(--mute);font-size:14px;display:block}
+.q textarea{grid-column:2;width:100%;min-height:96px;font:16px/1.65 "Noto Sans JP",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;resize:vertical}
+.q textarea::placeholder{color:color-mix(in srgb,var(--mute) 70%,transparent)}
+.times{max-width:860px}
+.t{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:4px 18px;padding:16px 0;border-top:1px solid var(--line)}
+.t .h{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:clamp(26px,3vw,32px);line-height:1.1;white-space:nowrap;color:var(--acc)}
+.t.done .h{color:var(--coral)}
+.t .h small{display:block;font-size:13px;font-weight:500;color:var(--mute)}
+.t label{font-weight:500}
+.t textarea{grid-column:2;width:100%;min-height:64px;font:16px/1.6 "Noto Sans JP",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;resize:vertical}
+.copyrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 10px;color:var(--mute);font-size:14px}
+.copyrow button{color:var(--acc)}
+.board{background:var(--green);color:var(--lime)}
+.board h2{color:#fff}
+.board .intro{color:#cfe5c9}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.card{border:1.5px solid rgba(230,246,195,.35);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-height:150px}
+.card.anti{border-color:var(--coral)}
+.card .k{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;color:#cfe5c9}
+.card h3{font-size:20px;color:#fff}
+.card.anti h3{color:var(--coral)}
+.card .v{white-space:pre-wrap;color:var(--lime)}
+.card .v.empty{color:rgba(230,246,195,.5);font-style:normal}
+.card textarea{width:100%;min-height:80px;font:16px/1.6 "Noto Sans JP",sans-serif;background:rgba(0,0,0,.18);color:var(--lime);border:1px solid rgba(230,246,195,.3);border-radius:10px;padding:10px 12px;resize:vertical}
+.card a{color:#cfe5c9;font-size:14px}
+.foot{color:var(--mute);font-size:14px;max-width:52em}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.on{opacity:1}
+dialog{border:0;border-radius:14px;padding:22px;max-width:min(520px,92vw);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.fig{min-height:320px}}
+@media(max-width:600px){.q{grid-template-columns:1.8em minmax(0,1fr)}.q textarea,.t textarea{grid-column:1/-1}.t{grid-template-columns:minmax(0,1fr)}.t textarea{grid-column:1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <div class="wrap">
+    <h1>人生リセットの1日</h1>
+    <p class="lede">Dan Koe「How to fix your entire life in 1 day」の手順を日本語で書き込めるようにしたワークシートです。朝に掘り起こし、日中に自動操縦を止め、夜にまとめると、最後にあなたの「ゲーム盤」ができあがります。答えはAIに任せず、自分の言葉で書いてください。</p>
+    <div class="top">
+      <div class="fig" id="figbox" role="img" aria-label="ゲーム盤の同心円。答えた層から光ります"><svg id="rings"></svg></div>
+      <div class="side">
+        <div class="big"><span id="pct">0</span><small>% 完了</small></div>
+        <div id="phases"></div>
+        <div class="status" id="status">保存先を確認しています…</div>
+        <div class="btns"><button class="solid" id="copyAll" type="button">全回答をコピー</button><button id="resetBtn" type="button">最初からやり直す</button></div>
+      </div>
+    </div>
+  </div>
+</header>
+<nav class="scroll" aria-label="セクション"><a href="#morning">朝：掘り起こし</a><a href="#day">日中：自動操縦を止める</a><a href="#night">夜：まとめ</a><a href="#game">ゲーム盤</a></nav>
+
+<section class="band" id="morning"><div class="wrap">
+  <p class="when">朝・目覚めてすぐ（目安 1〜2時間）</p>
+  <h2>痛みに気づき、望まない人生をはっきり描く</h2>
+  <p class="intro">すぐに答えが出ない問いは飛ばして、あとで戻ってきて構いません。正直に書くほど、居心地の悪さが出てきます。それが狙いです。</p>
+  <div id="qMorning"></div>
+</div></section>
+
+<section class="band" id="day" style="background:var(--card)"><div class="wrap">
+  <p class="when">日中・スマホのリマインダーで</p>
+  <h2>問いで自分の自動操縦を中断する</h2>
+  <p class="intro">今すぐ下の時刻でリマインダーを作り、問いの文をそのまま入れておきます。鳴ったら手を止めて考え、ひとことメモしてください。</p>
+  <div class="copyrow"><button id="copyRem" type="button">リマインダー用の文をコピー</button><span>時刻と問いの一覧をコピーします</span></div>
+  <div class="times" id="qDay"></div>
+  <p class="grp">移動・散歩・ぼんやりする時間に</p>
+  <p>歩いているときや横になっているときに考える問いです。</p>
+  <div class="times" id="qWalk"></div>
+</div></section>
+
+<section class="band" id="night"><div class="wrap">
+  <p class="when">夜・寝る前（目安 1時間）</p>
+  <h2>気づきを一文にまとめ、明日からの方向を決める</h2>
+  <p class="intro">ここでの目標はゴールテープではなく「レンズ」です。望まない人生から離れる行動をとるための、物の見方として書いてください。</p>
+  <div id="qNight"></div>
+</div></section>
+
+<section class="band board" id="game"><div class="wrap">
+  <h2>あなたのゲーム盤</h2>
+  <p class="intro">夜の答えから自動で埋まります。1か月プロジェクトとルールはここで書き足してください。紙に書き写して、毎朝見える場所に置くのがおすすめです。</p>
+  <div class="cards" id="cards"></div>
+  <div class="btns" style="margin-top:20px"><button class="solid" id="copyBoard" type="button">ゲーム盤をコピー</button></div>
+</div></section>
+
+<footer class="band"><div class="wrap foot">
+  <p id="privacy">回答はこのページを開いたあなたのアカウントにだけ保存され、作成者を含めて他の人からは見えません。サインインしていない場合や保存できない環境では、このブラウザの中だけに保存されます。</p>
+  <p>出典：Dan Koe, “How to fix your entire life in 1 day”（X, 2026年1月12日）。問いは日本語に訳して要約しています。</p>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+<dialog id="dlg"><p style="margin-top:0">書いた回答をすべて消して、最初からやり直しますか？</p><div class="btns"><button id="dlgYes" type="button" style="color:var(--coral)">すべて消す</button><button id="dlgNo" type="button">やめる</button></div></dialog>
+
+<script>
+{
+const MORNING=[
+ {g:"今の痛みに気づく",d:"慣れてしまった不満を言葉にします。"},
+ {id:"m1",q:"慣れてしまった、鈍く続く不満は何ですか？",h:"深い苦しみではなく、我慢して受け入れてしまっているもの。嫌いにならない限り、人はそれを我慢し続けます。",p:"例：毎朝なんとなくだるいまま出勤している"},
+ {id:"m2",q:"何度も愚痴るのに、実際には変えていないことは？",h:"この1年でいちばん多く口にした愚痴を3つ書きます。"},
+ {id:"m3",q:"それぞれの愚痴について、言葉ではなく行動だけを見ていた人は、あなたが本当は何を望んでいると結論づけますか？"},
+ {id:"m4",q:"深く尊敬する人に認めるのが耐えられない、今の人生についての真実は？"},
+ {g:"アンチビジョン：望まない人生",d:"このまま何も変えなかった場合の未来を、具体的に描きます。"},
+ {id:"m5",q:"この先5年、何ひとつ変わらなかったら。平凡な火曜日を描写してください。",h:"どこで目覚める？体の感覚は？最初に考えることは？周りに誰がいる？9時〜18時は何をしている？22時にどう感じている？"},
+ {id:"m6",q:"同じことを10年後で。",h:"何を逃した？どんな機会が閉ざされた？誰があなたを見限った？あなたのいない場所で、人はあなたのことを何と言っている？"},
+ {id:"m7",q:"人生の終わり。安全なほうの人生を生き、パターンを一度も壊さなかった。その代償は？",h:"自分に感じること、試すこと、なることを許さなかったのは何？"},
+ {id:"m8",q:"今描いた未来を、すでに生きている人は身近にいますか？",h:"同じ軌道を5年、10年、20年先に進んでいる人。その人になると考えたとき、何を感じますか？"},
+ {id:"m9",q:"本当に変わるために、手放す必要があるアイデンティティは？",h:"「私は〜なタイプの人間だ」の形で。その人間でなくなることの、人間関係でのコストは？",p:"私は〜なタイプの人間だ"},
+ {id:"m10",q:"変われていない、いちばん恥ずかしい理由は？",h:"もっともらしい理由ではなく、弱く、怖がりで、怠惰に聞こえる理由。"},
+ {id:"m11",q:"今の行動が自己防衛だとしたら、正確には何を守っていますか？",h:"そして、その防衛はあなたに何を支払わせていますか？"},
+ {g:"ビジョン：最小限の望む人生",d:"最初はぼんやりで構いません。プロダクトのように、経験とともに育てていくものです。"},
+ {id:"m12",q:"現実性は忘れて。指を鳴らせば3年後に別の人生を生きられるとしたら、平凡な火曜日はどんな一日ですか？",h:"5番と同じくらい細かく書きます。"},
+ {id:"m13",q:"その人生が「無理している」ではなく「自然」に感じられるには、自分について何を信じている必要がありますか？",h:"宣言の形で：「私は〜な人間だ」",p:"私は〜な人間だ"},
+ {id:"m14",q:"すでにその人間だったとしたら、今週やることを1つ。"}
+];
+const DAY=[
+ {id:"d1",t:"11:00",q:"今これをすることで、何を避けている？"},
+ {id:"d2",t:"13:30",q:"直近2時間を誰かが撮影していたら、その人は私が人生に何を望んでいると結論づける？"},
+ {id:"d3",t:"15:15",q:"私は嫌いな人生に向かっている？それとも望む人生に向かっている？"},
+ {id:"d4",t:"17:00",q:"本当は大切なのに、大切ではないふりをしているいちばんのことは何？"},
+ {id:"d5",t:"19:30",q:"今日、本当の望みではなくアイデンティティを守るためにしたことは何？",h:"ヒント：ほとんどのことがそうです"},
+ {id:"d6",t:"21:00",q:"今日いちばん生きていると感じたのはいつ？いちばん死んでいると感じたのはいつ？"}
+];
+const WALK=[
+ {id:"w1",t:"移動中",q:"",dyn:true},
+ {id:"w2",t:"散歩中",q:"人生のどこで、生きている実感を安全と引き換えにしている？"},
+ {id:"w3",t:"横になって",q:"なりたい自分の、明日なれるいちばん小さなバージョンは？"}
+];
+const NIGHT=[
+ {g:"気づきを言葉にする"},
+ {id:"n1",q:"今日を経て、自分が停滞していた理由として最も真実だと感じることは？"},
+ {id:"n2",q:"本当の敵は何ですか？はっきり名前をつけてください。",h:"状況でも他人でもなく、ずっと裏で自分を動かしてきた内側のパターンや信念。"},
+ {id:"n3",q:"自分の人生を絶対にこうさせない、を一文で。",h:"アンチビジョンの圧縮版。読んだとき何かを感じる一文に。"},
+ {id:"n4",q:"自分が築こうとしているものを一文で。",h:"変わっていく前提でいい、ビジョンの最小版。"},
+ {g:"レンズとしての目標"},
+ {id:"n5",q:"1年レンズ：1年後、古いパターンを壊したと分かるには何が真実になっている必要がありますか？",h:"具体的なことを1つ。"},
+ {id:"n6",q:"1か月レンズ：1年レンズを実現可能なまま保つには、1か月後に何が真実になっている必要がありますか？"},
+ {id:"n7",q:"毎日レンズ：明日タイムブロックできる、なりたい自分なら当たり前にやる行動を2〜3個。"}
+];
+const BOARD=[
+ {k:"anti",src:"n3",name:"アンチビジョン",game:"負けたら失うもの",cls:"anti",empty:"夜の問い3から入ります"},
+ {k:"vis",src:"n4",name:"ビジョン",game:"勝利条件",empty:"夜の問い4から入ります"},
+ {k:"y1",src:"n5",name:"1年の目標",game:"ミッション",empty:"夜の問い5から入ります"},
+ {k:"proj",edit:"g1",name:"1か月プロジェクト",game:"ボス戦（経験値と戦利品）",ph:"何を学ぶ？どのスキルを身につける？1年の目標に近づくために何を作る？"},
+ {k:"daily",src:"n7",name:"毎日のレバー",game:"デイリークエスト",empty:"夜の問い7から入ります"},
+ {k:"rule",edit:"g2",name:"制約",game:"ルール",ph:"ビジョンのために犠牲にしないものは？（例：睡眠7時間、家族との夕食）"}
+];
+const RING=[
+ {k:"anti",l:"アンチビジョン",c:"#ff6a4d"},{k:"vis",l:"ビジョン"},{k:"y1",l:"1年ミッション"},{k:"proj",l:"1か月ボス戦"},{k:"daily",l:"デイリークエスト"}
+];
+const ALLQ=[...MORNING,...DAY,...WALK,...NIGHT].filter(x=>x.id).map(x=>x.id).concat(["g1","g2"]);
+const LS="life-reset-1day";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let A={};
+try{A=JSON.parse(localStorage.getItem(LS)||"{}")||{}}catch(e){A={}}
+const val=id=>(A[id]||"").trim();
+let num=0;
+const qHTML=list=>list.map(x=>x.g?`<p class="grp">${x.g}</p>${x.d?`<p>${x.d}</p>`:""}`:`<div class="q" data-q="${x.id}"><div class="n">${++num}</div><div><label for="${x.id}">${x.q}</label>${x.h?`<span class="hint">${x.h}</span>`:""}</div><textarea id="${x.id}" placeholder="${x.p||""}"></textarea></div>`).join("");
+const tHTML=list=>list.map(x=>`<div class="t" data-q="${x.id}"><div class="h">${x.t.includes(":")?x.t:`<small>${x.t}</small>`}</div><div><label for="${x.id}" id="lb-${x.id}">${x.q}</label>${x.h?` <span class="hint" style="color:var(--mute);font-size:14px">${x.h}</span>`:""}</div><textarea id="${x.id}" placeholder="ひとことメモ"></textarea></div>`).join("");
+$("#qMorning").innerHTML=qHTML(MORNING);
+$("#qDay").innerHTML=tHTML(DAY);
+$("#qWalk").innerHTML=tHTML(WALK);
+num=0;$("#qNight").innerHTML=qHTML(NIGHT);
+$("#cards").innerHTML=BOARD.map(b=>`<div class="card ${b.cls||""}"><div class="k"><span>${b.game}</span></div><h3>${b.name}</h3>${b.edit?`<textarea id="${b.edit}" aria-label="${b.name}" placeholder="${b.ph}"></textarea>`:`<div class="v" id="v-${b.k}"></div><a href="#${b.src}">夜の問いで編集する</a>`}</div>`).join("");
+
+const walkQ=()=>{const id=val("m9");return `「${id?id.split("\n")[0].slice(0,60):"朝の問い9で書いたアイデンティティ"}」と人に見られる必要がなくなったら、何が変わる？`};
+const boardVal=b=>b.src?val(b.src):val(b.edit);
+
+function paint(){
+  $("#lb-w1").textContent=walkQ();
+  for(const id of ALLQ){const el=document.getElementById(id);if(el&&document.activeElement!==el&&el.value!==(A[id]||""))el.value=A[id]||"";const row=el&&el.closest("[data-q]");if(row)row.classList.toggle("done",!!val(id))}
+  for(const b of BOARD)if(b.src){const v=$("#v-"+b.k),t=val(b.src);v.textContent=t||b.empty;v.classList.toggle("empty",!t)}
+  const parts=[["朝",MORNING],["日中",[...DAY,...WALK]],["夜",NIGHT],["ゲーム盤",[{id:"g1"},{id:"g2"}]]];
+  let tot=0,dn=0;
+  $("#phases").innerHTML=parts.map(([n,l])=>{const ids=l.filter(x=>x.id).map(x=>x.id),d=ids.filter(i=>val(i)).length;tot+=ids.length;dn+=d;return `<div class="ph"><span>${n}</span><span class="bar"><i style="width:${ids.length?d/ids.length*100:0}%"></i></span><b>${d}/${ids.length}</b></div>`}).join("");
+  $("#pct").textContent=Math.round(dn/tot*100);
+  draw();
+}
+
+const svg=$("#rings");
+function draw(){
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  const cx=W/2,cy=H/2,R=Math.min(W,H)/2-6,band=R/(RING.length+0.9);
+  const lit=k=>!!boardVal(BOARD.find(b=>b.k===k));
+  const ruleOn=!!val("g2");
+  let s=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#e6f6c3" stroke-width="${ruleOn?2.5:1.2}" stroke-dasharray="${ruleOn?"0":"5 6"}" opacity="${ruleOn?.9:.45}"/>`;
+  RING.forEach((r,i)=>{
+    const ro=R-4-i*band,on=lit(r.k),col=r.c||"#e6f6c3";
+    s+=`<circle cx="${cx}" cy="${cy}" r="${ro-band/2}" fill="none" stroke="${col}" stroke-width="${band-4}" opacity="${on?(r.c?.95:.22+i*.12):.07}"/>`;
+    s+=`<text x="${cx}" y="${cy-ro+band/2+5}" text-anchor="middle" font-size="${band<26?12:14}" font-weight="700" fill="${on?(r.c&&on?"#fff":"#fff"):"#a9c7b4"}">${r.l}${on?" ✓":""}</text>`;
+  });
+  const rc=R-4-RING.length*band;
+  const dOn=lit("daily");
+  s+=`<circle cx="${cx}" cy="${cy}" r="${Math.max(rc,8)}" fill="${dOn?"#e6f6c3":"rgba(230,246,195,.12)"}"/>`;
+  s+=`<text x="${cx}" y="${cy+5}" text-anchor="middle" font-size="14" font-weight="700" fill="${dOn?"#0f3d2f":"#e6f6c3"}" style="stroke:${dOn?"#e6f6c3":"#0f3d2f"}">今日</text>`;
+  if(W>=420)s+=`<text x="${cx+R*.72}" y="${cy+R*.98}" text-anchor="middle" font-size="13" fill="#cfe5c9">外周の点線＝ルール</text>`;
+  svg.innerHTML=s;
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+/* saving */
+let db=null,ref=null,timer=null,writing=false,dirty=false;
+const setStatus=t=>{$("#status").textContent=t};
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(A))}catch(e){}}
+async function flush(){
+  if(!ref||writing||!dirty)return;
+  writing=true;dirty=false;setStatus("保存中…");
+  try{await ref.set({answers:A,updated:new Date().toString()});setStatus("保存しました（あなたのアカウントだけに保存）")}
+  catch(e){setStatus(e&&e.code==="quota_exceeded"?"保存容量がいっぱいです。このブラウザには保存されています":"アカウントに保存できませんでした。このブラウザには保存されています");if(e&&e.code==="invalid_argument")ref=null}
+  writing=false;if(dirty)flush();
+}
+function changed(id,v){A[id]=v;saveLocal();dirty=true;paint();clearTimeout(timer);if(ref){setStatus("入力中…");timer=setTimeout(flush,1200)}else setStatus("このブラウザに保存しました")}
+document.addEventListener("input",e=>{const id=e.target.id;if(ALLQ.includes(id))changed(id,e.target.value)});
+async function connect(){
+  const c=window.claude;if(!c||!c.use){setStatus("このブラウザに保存しています");return}
+  try{
+    const [d,u]=await Promise.all([c.use("db"),c.use("user")]);
+    const uid=u?await u.id():null;
+    if(!d||!uid){setStatus("このブラウザに保存しています（サインインするとアカウントに保存できます）");return}
+    db=d;ref=db.doc("data/users/"+uid+"/reset");
+    const to=setTimeout(()=>setStatus("保存先に接続できません。このブラウザには保存されています"),10000);
+    const snap=await ref.get();clearTimeout(to);
+    if(snap.exists){const r=(snap.data()||{}).answers||{};const merged={...r};for(const k in A)if(A[k]&&!r[k])merged[k]=A[k];const extra=Object.keys(merged).some(k=>merged[k]!==r[k]);A=merged;saveLocal();paint();if(extra){dirty=true;flush()}else setStatus("保存済み（あなたのアカウントだけに保存）")}
+    else if(Object.values(A).some(v=>v&&v.trim())){dirty=true;flush()}
+    else setStatus("準備完了。書いた内容は自動で保存されます");
+  }catch(e){setStatus("このブラウザに保存しています")}
+}
+
+/* copy */
+const toast=t=>{const el=$("#toast");el.textContent=t;el.classList.add("on");setTimeout(()=>el.classList.remove("on"),1800)};
+async function copy(text,msg){try{await navigator.clipboard.writeText(text);toast(msg)}catch(e){toast("コピーできませんでした")}}
+function boardText(){return "■ ゲーム盤\n"+BOARD.map(b=>`【${b.name}／${b.game}】\n${boardVal(b)||"（未記入）"}`).join("\n\n")}
+function allText(){
+  let n=0;const sec=(title,l,timed)=>`■ ${title}\n`+l.filter(x=>x.id).map(x=>`${timed?x.t:++n}. ${x.dyn?walkQ():x.q}\n${val(x.id)||"（未記入）"}`).join("\n\n");
+  const m=sec("朝：掘り起こし",MORNING);n=0;
+  return [m,sec("日中：自動操縦を止める",[...DAY,...WALK],true),sec("夜：まとめ",NIGHT),boardText()].join("\n\n\n");
+}
+$("#copyAll").addEventListener("click",()=>copy(allText(),"全回答をコピーしました"));
+$("#copyBoard").addEventListener("click",()=>copy(boardText(),"ゲーム盤をコピーしました"));
+$("#copyRem").addEventListener("click",()=>copy([...DAY.map(x=>`${x.t} ${x.q}`),...WALK.map(x=>`${x.t}：${x.dyn?walkQ():x.q}`)].join("\n"),"リマインダー用の文をコピーしました"));
+const dlg=$("#dlg");
+$("#resetBtn").addEventListener("click",()=>{try{dlg.showModal()}catch(e){dlg.setAttribute("open","")}});
+$("#dlgNo").addEventListener("click",()=>dlg.close());
+$("#dlgYes").addEventListener("click",()=>{dlg.close();A={};for(const id of ALLQ){const el=document.getElementById(id);if(el)el.value=""}saveLocal();dirty=true;paint();if(ref)flush();toast("リセットしました")});
+
+paint();
+connect();
+}
+</script>
+</body>
+</html>
